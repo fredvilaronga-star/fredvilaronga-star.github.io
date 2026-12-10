@@ -1499,10 +1499,10 @@ function pocCalc(){
    +grpRow('A319 + A320ceo + A320neo','Ida + volta em GRU',cw('A320ceo')+' / '+cw('A320neo'),G.NB)
    +grpRow('Widebody · B787-9 + B777-300ER','Só a ida',cw('B787-9')+' / '+cw('B777-300ER'),G.W)
    +'<tr><td colspan="3" style="font-weight:800">Total · hub full GRU</td><td class="n" style="font-weight:800">'+nf0.format(Math.round(totalFq))+'</td><td class="n acc">'+brl(full*p)+'</td><td class="n acc" style="font-size:13px">'+brl(full*p*52)+'</td></tr>';
-  const RAMP=[['S1 · PRÉ-PoC','Mobilização: POP, hidrômetros, treinamento — sem operação',0,0,0],
+  const RAMP=[['S1 · PRÉ-PoC','Mobilização: POP, hidrômetros, treinamento, sem operação',0,0,0],
               ['S2','A321 (só a ida)',nRa,G.A321.fq,sem[1]],
               ['S3','+ A319/A320 (ida+volta)',nRb,G.A321.fq+G.NB.fq,sem[2]],
-              ['S4 · HUB FULL','+ Widebody B787-9/B777-300ER — hub completo',nR,totalFq,sem[3]],
+              ['S4 · HUB FULL','+ Widebody B787-9/B777-300ER: hub completo',nR,totalFq,sem[3]],
               ['S5','Regime pleno · auditoria intermediária',nR,totalFq,sem[4]],
               ['S6','Regime pleno · consolidação e report D42',nR,totalFq,sem[5]]];
   document.getElementById('pocRamp').innerHTML = RAMP.map((x,i)=>
