@@ -1026,27 +1026,38 @@ i.tl-cap,.tl-b.tl-cap{background:var(--gol2)}
 
 <!-- ============ VALIDADOR ============ -->
 <div id="p-valid" class="panel">
-<div class="ibx"><strong>WaterLine Validator</strong> — select a route from the Air Europa network to see the tank breakdown, the <strong>TAT WaterLine</strong> dynamic uplift and the annual savings measured as water not boarded. Bars to tank scale.</div>
+<div class="ibx"><strong>WaterLine Validator</strong> &mdash; <strong>narrowbody</strong> fleet (Boeing 737), where validation starts &mdash; select a route to see, side by side, the two references: the <strong>physical usable capacity</strong> of the potable water tank and the <strong>TAT WaterLine</strong> dynamic uplift, with the annual savings measured as water not boarded. Bars to tank scale.</div>
 <div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px">
   <span class="qavin">Route <select id="vRoute" onchange="vre()" style="min-width:290px;padding:7px 10px;border:1px solid var(--b);border-radius:7px;background:#fff;font-size:12.5px"></select></span>
-  <div id="vAc" style="font-size:13px;font-weight:800;color:var(--acc)">—</div>
+  <label style="display:flex;gap:7px;align-items:center;font-size:12px;font-weight:700;color:var(--acc);cursor:pointer"><input type="checkbox" id="vRt" onchange="vre()"> Outstation without potable water servicing (uplift covers both sectors)</label>
+  <div id="vAc" style="font-size:13px;font-weight:800;color:var(--acc)">&mdash;</div>
 </div>
 <div class="vgrid">
-  <div class="vc"><div class="kl">Water tank</div><div class="kv m" id="vTank">—</div><div class="ks">reference capacity (L)</div></div>
-  <div class="vc"><div class="kl">Estimated consumption</div><div class="kv o" id="vCons">—</div><div class="ks">TAT WaterLine methodology</div></div>
-  <div class="vc"><div class="kl">WaterLine recommends</div><div class="kv y" id="vWl">—</div><div class="ks">consumption + 10% operating margin</div></div>
-  <div class="vc"><div class="kl">Water not boarded</div><div class="kv b" id="vDw">—</div><div class="ks">excess weight removed per flight</div></div>
+  <div class="vc"><div class="kl">Physical usable capacity</div><div class="kv m" id="vTank">&mdash;</div><div class="ks">potable water tank, Boeing 737 (L)</div></div>
+  <div class="vc"><div class="kl">Estimated consumption</div><div class="kv o" id="vCons">&mdash;</div><div class="ks" id="vConsS">TAT WaterLine methodology</div></div>
+  <div class="vc"><div class="kl">WaterLine recommends</div><div class="kv y" id="vWl">&mdash;</div><div class="ks">consumption + 10% operating margin</div></div>
+  <div class="vc"><div class="kl">Water not boarded</div><div class="kv b" id="vDw">&mdash;</div><div class="ks">excess weight removed per flight</div></div>
 </div>
 <div class="prembx">
   <div class="prem-t2">Tank breakdown on this route</div>
-  <div class="vleg"><span><i style="background:#1C74CC"></i>Estimated consumption</span><span><i style="background:#c9932f"></i>WaterLine margin 10%</span><span><i style="background:#CFDBEA"></i>Water not boarded</span></div>
+  <div class="vleg"><span><i style="background:#1C74CC"></i>Estimated consumption</span><span><i style="background:#c9932f"></i>WaterLine margin 10%</span><span><i style="background:#CFDBEA"></i>Water not boarded, up to physical usable capacity</span></div>
   <div class="vbar" id="vBar"></div>
+  <div style="font-size:11px;color:var(--mu)" id="vBarS">&mdash;</div>
 </div>
 <div class="vgrid">
-  <div class="vc"><div class="kl">Flights / year</div><div class="kv b" id="vS">—</div><div class="ks">both directions</div></div>
-  <div class="vc"><div class="kl">€/year — WaterLine</div><div class="kv y" id="vEwl">—</div><div class="ks">water not boarded, measured litre by litre</div></div>
-  <div class="vc"><div class="kl">Jet fuel/year — WaterLine</div><div class="kv o" id="vDq">—</div><div class="ks" id="vDqS">—</div></div>
-  <div class="vc"><div class="kl">CO₂ / year</div><div class="kv g" id="vCo">—</div><div class="ks">tonnes</div></div>
+  <div class="vc"><div class="kl">Flights / year</div><div class="kv b" id="vS">&mdash;</div><div class="ks">both directions</div></div>
+  <div class="vc"><div class="kl">&euro;/year &mdash; WaterLine</div><div class="kv y" id="vEwl">&mdash;</div><div class="ks">vs physical usable capacity, measured litre by litre</div></div>
+  <div class="vc"><div class="kl">Jet fuel/year &mdash; WaterLine</div><div class="kv o" id="vDq">&mdash;</div><div class="ks" id="vDqS">&mdash;</div></div>
+  <div class="vc"><div class="kl">CO&#8322; / year</div><div class="kv g" id="vCo">&mdash;</div><div class="ks">tonnes</div></div>
+</div>
+<div class="prembx gd" id="v2nd" style="display:none">
+  <div class="prem-t2">&#8635; 2nd sector (return) &mdash; outstation without potable water servicing</div>
+  <div class="vleg"><span><i style="background:#1C74CC"></i>Return consumption</span><span><i style="background:#c9932f"></i>Remaining WaterLine margin</span><span><i style="background:#7DB9F0"></i>Excess carried at physical usable capacity</span><span><i style="background:#E6EEF8"></i>Empty</span></div>
+  <div style="font-size:11px;font-weight:800;color:var(--acc2);margin:6px 0 2px">Return departure &middot; physical usable capacity</div>
+  <div class="vbar" id="v2BarCap"></div>
+  <div style="font-size:11px;font-weight:800;color:var(--gold);margin:10px 0 2px">Return departure &middot; WaterLine</div>
+  <div class="vbar" id="v2BarWl"></div>
+  <div style="font-size:11px;color:var(--mu);margin-top:8px" id="v2S"></div>
 </div>
 <div class="ibx" id="vNote"></div>
 </div>
@@ -1270,19 +1281,29 @@ function rT(){
   $('tb').innerHTML=rows.map(({r,c})=>'<tr><td style="color:var(--mu2)">'+r[0]+'</td><td><b>'+r[1]+'–'+r[2]+'</b>'+(r[9]?'<span title="Estimated frequency" style="color:var(--go);cursor:help"> *</span>':'')+'</td><td>'+NM[r[2]]+'</td><td><span class="ft" style="background:'+(r[3]==='787'?'#DCE9F8;color:#0B1E3F':'#EDF3FA;color:#1764B4')+'">'+r[3]+'</span></td><td class="num">'+r[4]+'</td><td class="num">'+nf0.format(r[5])+'</td><td class="num">'+nf1.format(r[7])+'</td><td class="num">'+nf0.format(r[6])+'</td><td class="num">'+nf0.format(c.cons)+'</td><td class="num" style="color:#a3721a;font-weight:700">'+nf0.format(c.wl)+'</td><td class="num">'+nf0.format(c.nb)+'</td><td class="num">'+nf0.format(r[8])+'</td><td class="num">'+nf0.format(Math.round(c.qY))+'</td><td class="num" style="color:#a3721a;font-weight:800">'+eur(c.qY*p)+'</td></tr>').join('');
   const t=rows.reduce((a,x)=>a+x.c.qY,0);$('tinfo').textContent=rows.length+' routes · WaterLine '+eur(t*p)+'/year';
 }
-// ===== Validador =====
-function vfill(){const s=$('vRoute');const L=[...R].sort((a,b)=>(a[3]+a[2]).localeCompare(b[3]+b[2]));s.innerHTML=L.map(r=>'<option value="'+r[0]+'">'+r[1]+' → '+r[2]+' · '+NM[r[2]]+' · '+r[3]+(r[9]?' *':'')+'</option>').join('');const d=byR('MAD','GRU','787');if(d)s.value=d[0]}
+// ===== Validator (narrowbody) =====
+function vfill(){const s=$('vRoute');const L=R.filter(r=>r[3]==='737').sort((a,b)=>NM[a[2]].localeCompare(NM[b[2]]));s.innerHTML=L.map(r=>'<option value="'+r[0]+'">'+r[1]+' → '+r[2]+' · '+NM[r[2]]+' · Boeing 737'+(r[9]?' *':'')+'</option>').join('');const d=byR('MAD','BCN','737');if(d)s.value=d[0]}
 function vre(){
   const p=P(),r=R.find(x=>x[0]===parseInt($('vRoute').value));if(!r)return;
-  const [n,o,d,ac,fq,dist,tank,fh,sect]=r;const c=calc(r);
-  $('vAc').textContent='Boeing '+ac+' · '+nf1.format(fh)+' FH · '+nf0.format(dist)+' km · '+fq+'x/wk'+(r[9]?' · estimated freq.*':'');
-  $('vTank').textContent=nf0.format(tank)+' L';$('vCons').textContent=nf0.format(c.cons)+' L';
-  $('vWl').textContent=nf0.format(c.wl)+' L';$('vDw').textContent=nf0.format(tank-c.wl)+' L';
-  const seg=(w,cor,tc)=>'<div class="vseg" style="width:'+(w/tank*100)+'%;background:'+cor+';color:'+(tc||'#fff')+'">'+(w/tank>0.1?nf0.format(w)+' L':'')+'</div>';
-  $('vBar').innerHTML=seg(Math.min(c.cons,tank),'#1C74CC')+seg(Math.max(c.wl-c.cons,0),'#c9932f')+seg(Math.max(tank-c.wl,0),'#CFDBEA','#0B1E3F');
-  $('vS').textContent=nf0.format(sect);$('vEwl').textContent=eur(c.qY*p);$('vDq').textContent=nf0.format(Math.round(c.qY))+' L';$('vDqS').textContent='COW '+c.k.toFixed(4);
-  $('vCo').textContent=(c.qY*CO2K/1000).toLocaleString('en-GB',{maximumFractionDigits:1})+' t';
-  $('vNote').innerHTML='On <strong>'+o+' → '+d+'</strong> ('+NM[d]+', Boeing '+ac+'), <strong>TAT WaterLine</strong> boards <strong>'+nf0.format(c.wl)+' L</strong> per flight instead of '+nf0.format(tank)+' L and generates <strong>'+eur(c.qY*p)+'/year</strong>, measured litre by litre as water not boarded.';
+  const [n,o,d,ac,fq,dist,tank,fh,sect,est,cons]=r;const rt=$('vRt').checked;
+  const k=COW(ac),cover=rt?cons*2:cons,wl=Math.min(cover*1.1,tank),nb=Math.max(tank-cover,0),qY=nb*k*fh*sect;
+  $('vAc').textContent='Boeing '+ac+' · '+nf1.format(fh)+' FH · '+nf0.format(dist)+' km · '+fq+'x/wk'+(rt?' · ↺ both sectors':'')+(est?' · estimated freq.*':'');
+  $('vTank').textContent=nf0.format(tank)+' L';$('vCons').textContent=nf0.format(cover)+' L';
+  $('vConsS').textContent='TAT WaterLine methodology'+(rt?' · 2 sectors (out + return)':'');
+  $('vWl').textContent=nf0.format(wl)+' L';$('vDw').textContent=nf0.format(tank-wl)+' L';
+  const seg=(w,cor,tc,t)=>'<div class="vseg" style="width:'+(Math.max(w,0)/tank*100)+'%;background:'+cor+';color:'+(tc||'#fff')+'" title="'+t+'">'+(w/tank>0.1&&t!=='Empty'?nf0.format(Math.max(w,0))+' L':'')+'</div>';
+  $('vBar').innerHTML=seg(Math.min(cover,tank),'#1C74CC','','Estimated consumption')+seg(Math.max(wl-cover,0),'#c9932f','','WaterLine margin')+seg(Math.max(tank-wl,0),'#CFDBEA','#0B1E3F','Water not boarded');
+  $('vBarS').textContent='Physical usable capacity: '+nf0.format(tank)+' L · WaterLine dynamic uplift: '+nf0.format(wl)+' L for this flight'+(rt?'. No potable water servicing at the outstation: water boarded at MAD covers both sectors.':'.');
+  $('vS').textContent=nf0.format(sect);$('vEwl').textContent=eur(qY*p);$('vDq').textContent=nf0.format(Math.round(qY))+' L';$('vDqS').textContent='COW '+k.toFixed(4)+' · '+nf1.format(fh)+' FH';
+  $('vCo').textContent=(qY*CO2K/1000).toLocaleString('en-GB',{maximumFractionDigits:1})+' t';
+  const v2=$('v2nd');
+  if(rt){v2.style.display='block';
+    const capBack=Math.max(tank-cons,0),wlBack=Math.max(wl-cons,0),capExc=Math.max(capBack-cons,0),wlMar=Math.max(wlBack-cons,0);
+    $('v2BarCap').innerHTML=seg(Math.min(cons,capBack),'#1C74CC','','Return consumption')+seg(capExc,'#7DB9F0','#0B1E3F','Excess carried')+seg(tank-capBack,'#E6EEF8','#0B1E3F','Empty');
+    $('v2BarWl').innerHTML=seg(Math.min(cons,wlBack),'#1C74CC','','Return consumption')+seg(wlMar,'#c9932f','','WaterLine margin')+seg(tank-wlBack,'#E6EEF8','#0B1E3F','Empty');
+    $('v2S').innerHTML='The return departs with what is left from the outbound sector: <b style="color:var(--acc2)">physical usable capacity '+nf0.format(capBack)+' L</b> (lands at '+o+' with '+nf0.format(capExc)+' L of excess carried on both sectors) · <b style="color:var(--gold)">WaterLine '+nf0.format(wlBack)+' L</b> (lands with '+nf0.format(wlMar)+' L, the safety margin only). Second-sector check: the recommendation covers the return consumption ('+nf0.format(cons)+' L) in both cases.';
+  } else v2.style.display='none';
+  $('vNote').innerHTML='On <strong>'+o+' → '+d+'</strong> ('+NM[d]+', Boeing 737), measured against the physical usable capacity of '+nf0.format(tank)+' L, <strong>TAT WaterLine</strong> boards <strong>'+nf0.format(wl)+' L</strong> and generates <strong>'+eur(qY*p)+'/year</strong>, measured litre by litre as water not boarded. Validation starts on the narrowbody fleet; the 787 follows the same method.';
 }
 function exportCSV(){
   const p=P();const h=['#','Origin','Destination','City','Aircraft','Freq_wk','Dist_km','FH','Tank_L','Consumption_L','WL_L','Not_boarded_L','Flights_yr','COW','Fuel_L_yr','EUR_yr_WL','Frequency'];
