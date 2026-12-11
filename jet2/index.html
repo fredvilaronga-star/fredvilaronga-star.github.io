@@ -1039,8 +1039,8 @@ i.tl-cap,.tl-b.tl-cap{background:var(--gol2)}
 
 <!-- ============ TRILHO ============ -->
 <div id="p-wtril" class="panel">
-<div class="sec">💧 WaterLine Trail · typical UK base departures, leg by leg</div>
-<div class="tri-intro">Four trails, two per fleet (<b>737 short sector · 737 Mediterranean · A321 Canaries · A321 eastern Mediterranean</b>). On each leg the bar shows the <b>water on board at departure</b>: the red line is the tank capacity (study reference); the gold line is what <b>WaterLine</b> would board with the flight-by-flight calculation (consumption estimated by the TAT WaterLine methodology + 10% margin, with a 15 L minimum per flight). Illustrative legs, no schedule.</div>
+<div class="sec">💧 WaterLine Trail · typical aircraft rotations, sector by sector</div>
+<div class="tri-intro">Four aircraft rotations, two per fleet (<b>737-800 UK short sectors · 737-800 Mediterranean · A321neo Canaries · A321neo eastern Mediterranean</b>), outbound and return, with water boarded at each station. On each sector the bar shows the <b>water on board at departure</b>: the red line is the tank capacity (study reference); the gold line is what <b>WaterLine</b> would board with the flight-by-flight calculation (consumption estimated by the TAT WaterLine methodology + 10% margin, with a 15 L minimum per flight). Illustrative rotations, no schedule times; return sectors use the same FH and load factor as the outbound.</div>
 <div class="tri-leg"><span><i class="tl-b tl-cap"></i>Line 1 · tank capacity</span><span><i class="tl-b tl-wl" style="background:var(--gold2)"></i>Line 2 · WaterLine · what the flight-by-flight calculation would board</span></div>
 <div id="triCards"></div>
 </div>
@@ -1254,24 +1254,24 @@ function render(){
 // ===== Trail =====
 const byR=(o,d,ac)=>R.find(r=>r[1]===o&&r[2]===d&&r[3]===ac);
 const TRI=[
- {reg:'737-800 \u00b7 short sectors \u00b7 Leeds Bradford',legs:[['LBA','AMS','737-800','Leg 1','Netherlands'],['LBA','DUB','737-800','Leg 2','Ireland'],['LBA','GVA','737-800','Leg 3','Alps']]},
- {reg:'737-800 \u00b7 Mediterranean \u00b7 Manchester',legs:[['MAN','ALC','737-800','Leg 1','Spain'],['MAN','PMI','737-800','Leg 2','Balearics'],['MAN','NAP','737-800','Leg 3','Italy']]},
- {reg:'A321neo \u00b7 Canaries \u00b7 Manchester',legs:[['MAN','TFS','A321neo','Departure 1','Tenerife'],['MAN','LPA','A321neo','Departure 2','Gran Canaria']]},
- {reg:'A321neo \u00b7 eastern Mediterranean \u00b7 Birmingham',legs:[['BHX','AYT','A321neo','Departure 1','Turkey'],['BHX','DLM','A321neo','Departure 2','Turkey']]}
+ {reg:'737-800 \u00b7 UK short sectors rotation',legs:[['LBA','AMS','737-800','Sector 1','Netherlands'],['AMS','LBA','737-800','Sector 2','Netherlands'],['LBA','DUB','737-800','Sector 3','Ireland'],['DUB','LBA','737-800','Sector 4','Ireland']]},
+ {reg:'737-800 \u00b7 Mediterranean rotation',legs:[['MAN','ALC','737-800','Sector 1','Spain'],['ALC','MAN','737-800','Sector 2','Spain'],['MAN','PMI','737-800','Sector 3','Balearics'],['PMI','MAN','737-800','Sector 4','Balearics']]},
+ {reg:'A321neo \u00b7 Canaries rotation',legs:[['MAN','TFS','A321neo','Sector 1','Tenerife'],['TFS','MAN','A321neo','Sector 2','Tenerife']]},
+ {reg:'A321neo \u00b7 eastern Mediterranean rotation',legs:[['BHX','AYT','A321neo','Sector 1','Turkey'],['AYT','BHX','A321neo','Sector 2','Turkey']]}
 ];
 function buildTri(){
   const p=P();
   $('triCards').innerHTML=TRI.map(t=>{
-    const legs=t.legs.map(l=>{const r=byR(l[0],l[1],l[2]);return r?{r,c:calc(r),time:l[3],onda:l[4]}:null}).filter(Boolean);
+    const legs=t.legs.map(l=>{const r=byR(l[0],l[1],l[2])||byR(l[1],l[0],l[2]);return r?{r,c:calc(r),o:l[0],d:l[1],time:l[3],onda:l[4]}:null}).filter(Boolean);
     if(!legs.length)return '';
     const tank=legs[0].r[6],ac=legs[0].r[3];let morto=0,qav=0,fh=0;
     legs.forEach(x=>{morto+=x.r[6]-x.c.wl;qav+=x.c.nb*x.c.k*x.r[7];fh+=x.r[7]});
     const cell=(v,cls)=>'<div class="tri-cell"><div class="tri-bar"><i class="'+cls+'" style="width:'+Math.min(v/tank*100,100)+'%"></i></div><span class="tri-q">'+nf0.format(v)+' L</span></div>';
-    return '<div class="tri-card"><div class="tri-hd"><b>'+t.reg+'</b> <span class="tag">'+FN[ac]+' \u00b7 tank '+nf0.format(tank)+' L \u00b7 '+legs.length+' legs</span><span class="tri-badge">Tank capacity vs WaterLine</span></div>'
-    +'<div class="tri-row tri-hdrow"><span class="tri-lbl"></span><div class="tri-cells">'+legs.map(x=>'<div class="tri-cell tri-ch"><b>'+x.time+'</b><span>'+x.r[1]+'→'+x.r[2]+' · '+nf1.format(x.r[7])+' FH</span><span class="tri-onda">'+x.onda+'</span></div>').join('')+'</div><span class="tri-tail"></span></div>'
+    return '<div class="tri-card"><div class="tri-hd"><b>'+t.reg+'</b> <span class="tag">'+FN[ac]+' \u00b7 tank '+nf0.format(tank)+' L \u00b7 '+legs.length+' sectors · each station boards its own water</span><span class="tri-badge">Tank capacity vs WaterLine</span></div>'
+    +'<div class="tri-row tri-hdrow"><span class="tri-lbl"></span><div class="tri-cells">'+legs.map(x=>'<div class="tri-cell tri-ch"><b>'+x.time+'</b><span>'+x.o+'→'+x.d+' · '+nf1.format(x.r[7])+' FH</span><span class="tri-onda">'+x.onda+'</span></div>').join('')+'</div><span class="tri-tail"></span></div>'
     +'<div class="tri-row"><span class="tri-lbl tl-cap">Tank capacity</span><div class="tri-cells">'+legs.map(x=>cell(x.r[6],'tl-cap')).join('')+'</div><span class="tri-tail">reference tank</span></div>'
     +'<div class="tri-row"><span class="tri-lbl tl-wl">WaterLine</span><div class="tri-cells">'+legs.map(x=>cell(x.c.wl,'tl-wl')).join('')+'</div><span class="tri-tail">estimated consumption + 10%, minimum 15 L per flight</span></div>'
-    +'<div class="tri-sum"><div><span class="tri-k">'+nf0.format(Math.round(morto))+' L</span><span class="tri-l">water not boarded across the legs</span></div><div class="tri-sep"></div><div><span class="tri-m">'+nf1.format(fh)+' FH</span><span class="tri-l">flight hours</span></div><div class="tri-sep"></div><div><span class="tri-qv" style="color:var(--gold)">'+nf1.format(qav)+' L</span><span class="tri-l">fuel avoided · '+eur(qav*p)+'</span></div></div></div>';
+    +'<div class="tri-sum"><div><span class="tri-k">'+nf0.format(Math.round(morto))+' L</span><span class="tri-l">water not boarded across sectors</span></div><div class="tri-sep"></div><div><span class="tri-m">'+nf1.format(fh)+' FH</span><span class="tri-l">flight hours</span></div><div class="tri-sep"></div><div><span class="tri-qv" style="color:var(--gold)">'+nf1.format(qav)+' L</span><span class="tri-l">fuel avoided · '+eur(qav*p)+'</span></div></div></div>';
   }).join('');
 }
 // ===== Projection =====
