@@ -1048,7 +1048,7 @@ i.tl-cap,.tl-b.tl-cap{background:var(--gol2)}
 <!-- ============ TRILHO ============ -->
 <div id="p-wtril" class="panel">
 <div class="sec">💧 WaterLine Track · typical Madrid departures, sector by sector</div>
-<div class="tri-intro">Four tracks, two per fleet (<b>737 domestic · 737 Europe · 787 South Atlantic · 787 Caribbean and North America</b>). For each sector, the bar shows the <b>water on board at departure</b>: the blue line is the tank capacity (study reference); the gold line is what <b>WaterLine</b> would board with a flight-by-flight calculation (consumption estimated by the TAT WaterLine methodology + 10% margin). Illustrative sectors, no schedule times.</div>
+<div class="tri-intro">Four tracks, two per fleet (<b>737 domestic · 737 Europe · 787 South Atlantic · 787 Caribbean and North America</b>). For each sector, the bar shows the <b>water on board at departure</b>: the blue line is the tank capacity (study reference); the gold line is what <b>WaterLine</b> would board with a flight-by-flight calculation (consumption estimated by the TAT WaterLine methodology + 10% margin, with a 15 L minimum per flight). Illustrative sectors, no schedule times.</div>
 <div class="tri-leg"><span><i class="tl-b tl-cap"></i>Line 1 · tank capacity</span><span><i class="tl-b tl-wl" style="background:var(--gold2)"></i>Line 2 · WaterLine · what the flight-by-flight calculation would board</span></div>
 <div id="triCards"></div>
 </div>
@@ -1061,7 +1061,7 @@ i.tl-cap,.tl-b.tl-cap{background:var(--gol2)}
 <div class="qht-ex"><div class="qhte-t">&#9992; Worked example &middot; MAD &rarr; BCN (Boeing 737), the Madrid&ndash;Barcelona shuttle, highest-frequency route on the network</div>
 <div class="qht-step"><span class="qhn">1</span><span>Flight time <b>1h10</b> (1.2 FH). After 40 min of taxi, climb and descent, <b>~30 min of cruise</b> remain.</span></div>
 <div class="qht-step"><span class="qhn">2</span><span>In 30 min, at <b>4 min/use</b> and <b>400 mL/use</b>, 3 lavatories allow <b>22.6 uses</b> (30&divide;4&times;3) &rarr; the physical usable capacity is <b>9.1 L</b>.</span></div>
-<div class="qht-step"><span class="qhn">3</span><span>TAT WaterLine boards <b>20.1 L</b> on this flight (consumption estimated by the TAT WaterLine methodology + 10% margin), against a tank of 227 L.</span></div>
+<div class="qht-step"><span class="qhn">3</span><span>TAT WaterLine boards <b>20.1 L</b> on this flight (consumption estimated by the TAT WaterLine methodology + 10% margin, with a 15 L minimum per flight), against a tank of 227 L.</span></div>
 <div class="qht-step"><span class="qhn">4</span><span>Coverage = 9.1 &divide; 20.1 = <b>45%</b> &rarr; <b>11.0 L of headroom</b> per flight &times; <b>2,912 flights/year</b> (both directions) = ~32 thousand L of water, <b>~1,622 L of jet fuel</b> of additional refinement on this route alone.</span></div>
 <p class="qnote">Water per use: Li, P.; Zhang, T.-T.; Zhang, Y. (2022). &ldquo;Measuring the flushing-generated flow and aerosols in lavatory of commercial aircraft.&rdquo; <i>Building and Environment</i>, vol. 214, art. 108948: roughly 200&ndash;300 mL of water rinse the bowl at each flush. 400 mL per use adds hand washing and is conservative.</p>
 </div></div></div><div class="qch-plain">Classification of the Boeing 737 network &middot; 53,872 flights/year</div>
@@ -1095,7 +1095,7 @@ i.tl-cap,.tl-b.tl-cap{background:var(--gol2)}
   <thead><tr><th>#</th><th>Route</th><th>Destination</th><th>Aircraft</th><th class="num">Freq/wk</th><th class="num">Dist (km)</th><th class="num">FH</th><th class="num">Tank (L)</th><th class="num">Consumption (L)</th><th class="num">WL (L)</th><th class="num">Not boarded (L/flight)</th><th class="num">Flights/yr</th><th class="num">Jet fuel L/yr</th><th class="num">€/yr WL</th></tr></thead>
   <tbody id="tb"></tbody>
 </table></div>
-<div style="font-size:11px;color:var(--mu);margin-top:8px">Consumption = consumption estimated by the TAT WaterLine methodology. WL (L) = WaterLine dynamic uplift (consumption + 10%). FH = flight hours estimated from great-circle distance. Flights/year = weekly frequency × 2 directions × 52. <span style="color:var(--go)">*</span> = estimated frequency, not explicitly announced by the airline.</div>
+<div style="font-size:11px;color:var(--mu);margin-top:8px">Consumption = consumption estimated by the TAT WaterLine methodology. WL (L) = WaterLine dynamic uplift (consumption + 10%, minimum 15 L per flight). FH = flight hours estimated from great-circle distance. Flights/year = weekly frequency × 2 directions × 52. <span style="color:var(--go)">*</span> = estimated frequency, not explicitly announced by the airline.</div>
 </div>
 
 <!-- ============ CARBONO ============ -->
@@ -1152,7 +1152,7 @@ i.tl-cap,.tl-b.tl-cap{background:var(--gol2)}
   <div class="irow"><span class="irl2">Consumption per flight</span><span class="irv2">consumption estimated by the TAT WaterLine methodology (customers on board, FH, fleet)</span></div>
   <div class="irow"><span class="irl2">Load factor</span><span class="irv2">84.8% (official 2025)</span></div>
   <div class="irow"><span class="irl2">Flight hours (FH)</span><span class="irv2">0.5 h + distance × 1.06 / speed (760 km/h 737, 840 km/h 787)</span></div>
-  <div class="irow"><span class="irl2">WaterLine margin</span><span class="irv2">estimated consumption + 10%</span></div>
+  <div class="irow"><span class="irl2">WaterLine margin</span><span class="irv2">estimated consumption + 10%, minimum 15 L per flight</span></div>
   <div class="irow"><span class="irl2">CO₂ factor</span><span class="irv2">2.5 kg CO₂ / L fuel</span></div>
   <div class="irow"><span class="irl2">Jet fuel price</span><span class="irv2">€1.09/L (Europe Oct 2026, US$203/bbl) · US$152/bbl €0.82/L · US$90/bbl €0.48/L · EUR/US$ 1.18</span></div>
   <div class="irow"><span class="irl2">TAT remuneration</span><span class="irv2">success fee on measured savings · figures on this page are gross</span></div>
@@ -1195,7 +1195,7 @@ const R=[[1,"MAD","EZE","787",9,10085,1020,13.23,936,1,545],[2,"MAD","GRU","787"
 const NM={"EZE": "Buenos Aires", "GRU": "São Paulo", "SSA": "Salvador", "REC": "Recife", "LIM": "Lima", "BOG": "Bogotá", "MDE": "Medellín", "BAQ": "Barranquilla", "CCS": "Caracas", "SDQ": "Santo Domingo", "PUJ": "Punta Cana", "HAV": "Havana", "CUN": "Cancún", "MEX": "Mexico City", "MTY": "Monterrey", "MIA": "Miami", "JFK": "New York", "PTY": "Panama City", "SAL": "San Salvador", "GYE": "Guayaquil", "ASU": "Asunción", "MVD": "Montevideo", "COR": "Córdoba", "SAP": "San Pedro Sula", "JNB": "Johannesburg", "BCN": "Barcelona", "PMI": "Palma", "TFN": "Tenerife Norte", "LPA": "Gran Canaria", "BIO": "Bilbao", "VGO": "Vigo", "LCG": "A Coruña", "SCQ": "Santiago de Compostela", "OVD": "Asturias", "SVQ": "Seville", "ACE": "Lanzarote", "IBZ": "Ibiza", "MAH": "Menorca", "AGP": "Málaga", "CDG": "Paris CDG", "LGW": "London Gatwick", "FCO": "Rome", "MXP": "Milan", "LIS": "Lisbon", "OPO": "Porto", "AMS": "Amsterdam", "BRU": "Brussels", "FRA": "Frankfurt", "MUC": "Munich", "DUS": "Düsseldorf", "ZRH": "Zurich", "GVA": "Geneva", "VCE": "Venice", "NAP": "Naples", "BLQ": "Bologna", "NCE": "Nice", "ATH": "Athens", "CMN": "Casablanca", "RAK": "Marrakech", "TNG": "Tangier", "TUN": "Tunis", "TLV": "Tel Aviv"};
 const EEA=['BCN','PMI','TFN','LPA','BIO','VGO','LCG','SCQ','OVD','SVQ','ACE','IBZ','MAH','AGP','CDG','FCO','MXP','LIS','OPO','AMS','BRU','FRA','MUC','DUS','ZRH','GVA','VCE','NAP','BLQ','NCE','ATH'];
 const FLEET={'787':{n:29,src:'TAT estimate · to be validated per registration'},'737':{n:31,src:'TAT estimate · to be validated per registration'}};
-const ORD=['787','737'];const CO2K=2.5;
+const ORD=['787','737'];const WLMIN=15;const CO2K=2.5;
 const $=id=>document.getElementById(id);
 const nf0=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0});
 const nf1=new Intl.NumberFormat('en-GB',{maximumFractionDigits:1,minimumFractionDigits:1});
@@ -1206,7 +1206,7 @@ const COW=ac=>{const e=$('cow_'+ac);const v=e?parseFloat(e.value):NaN;return isN
 function setScen(){const v=$('scen').value;if(v){$('qavPrice').value=v}render()}
 function calc(r){
   const [n,o,d,ac,fq,dist,tank,fh,sect,est,cons]=r;
-  const wl=Math.min(cons*1.1,tank),k=COW(ac),nb=Math.max(tank-cons,0);
+  const wl=Math.min(Math.max(cons*1.1,WLMIN),tank),k=COW(ac),nb=Math.max(tank-cons,0);
   return {cons,wl,k,nb,qY:nb*k*fh*sect,h2oY:nb*sect};
 }
 function go(p){
@@ -1278,7 +1278,7 @@ function buildTri(){
     return '<div class="tri-card"><div class="tri-hd"><b>'+t.reg+'</b> <span class="tag">Boeing '+ac+' · tank '+nf0.format(tank)+' L · '+legs.length+' sectors</span><span class="tri-badge">Capacity vs WaterLine</span></div>'
     +'<div class="tri-row tri-hdrow"><span class="tri-lbl"></span><div class="tri-cells">'+legs.map(x=>'<div class="tri-cell tri-ch"><b>'+x.time+'</b><span>'+x.r[1]+'→'+x.r[2]+' · '+nf1.format(x.r[7])+' FH</span><span class="tri-onda">'+x.onda+'</span></div>').join('')+'</div><span class="tri-tail"></span></div>'
     +'<div class="tri-row"><span class="tri-lbl tl-cap">Capacity</span><div class="tri-cells">'+legs.map(x=>cell(x.r[6],'tl-cap')).join('')+'</div><span class="tri-tail">reference tank</span></div>'
-    +'<div class="tri-row"><span class="tri-lbl tl-wl">WaterLine</span><div class="tri-cells">'+legs.map(x=>cell(x.c.wl,'tl-wl')).join('')+'</div><span class="tri-tail">estimated consumption + 10%</span></div>'
+    +'<div class="tri-row"><span class="tri-lbl tl-wl">WaterLine</span><div class="tri-cells">'+legs.map(x=>cell(x.c.wl,'tl-wl')).join('')+'</div><span class="tri-tail">estimated consumption + 10%, minimum 15 L per flight</span></div>'
     +'<div class="tri-sum"><div><span class="tri-k">'+nf0.format(Math.round(morto))+' L</span><span class="tri-l">water not boarded across sectors</span></div><div class="tri-sep"></div><div><span class="tri-m">'+nf1.format(fh)+' FH</span><span class="tri-l">flight hours</span></div><div class="tri-sep"></div><div><span class="tri-qv" style="color:var(--gold)">'+nf1.format(qav)+' L</span><span class="tri-l">fuel avoided · '+eur(qav*p)+'</span></div></div></div>';
   }).join('');
 }
