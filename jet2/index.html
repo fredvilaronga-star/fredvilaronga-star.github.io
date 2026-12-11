@@ -1040,7 +1040,7 @@ i.tl-cap,.tl-b.tl-cap{background:var(--gol2)}
 <!-- ============ TRILHO ============ -->
 <div id="p-wtril" class="panel">
 <div class="sec">💧 WaterLine Trail · typical UK base departures, leg by leg</div>
-<div class="tri-intro">Four trails, two per fleet (<b>737 short sector · 737 Mediterranean · A321 Canaries · A321 eastern Mediterranean</b>). On each leg the bar shows the <b>water on board at departure</b>: the red line is the tank capacity (study reference); the gold line is what <b>WaterLine</b> would board with the flight-by-flight calculation (consumption estimated by the TAT WaterLine methodology + 10% margin). Illustrative legs, no schedule.</div>
+<div class="tri-intro">Four trails, two per fleet (<b>737 short sector · 737 Mediterranean · A321 Canaries · A321 eastern Mediterranean</b>). On each leg the bar shows the <b>water on board at departure</b>: the red line is the tank capacity (study reference); the gold line is what <b>WaterLine</b> would board with the flight-by-flight calculation (consumption estimated by the TAT WaterLine methodology + 10% margin, with a 15 L minimum per flight). Illustrative legs, no schedule.</div>
 <div class="tri-leg"><span><i class="tl-b tl-cap"></i>Line 1 · tank capacity</span><span><i class="tl-b tl-wl" style="background:var(--gold2)"></i>Line 2 · WaterLine · what the flight-by-flight calculation would board</span></div>
 <div id="triCards"></div>
 </div>
@@ -1050,24 +1050,18 @@ i.tl-cap,.tl-b.tl-cap{background:var(--gol2)}
 <div class="qban">&#9992; <b>WaterLine Validator &middot; narrowbody fleet</b> &middot; Boeing 737-800 / Airbus A321neo &middot; physical check of the water boarded against the physical usable capacity of the lavatories in cruise</div>
 <div class="qcard"><div class="qch">&#128161; How to read this analysis &middot; values that can still be optimised</div><div class="qcb">
 <p class="qhtp">Each flight answers one question: <b>can the lavatories physically use all the water TAT WaterLine boards?</b> Coverage % = water the lavatories can use in cruise &divide; water TAT WaterLine boards. <b>Assumptions: 400 mL per use, 4 min per use, 3 lavatories (Boeing 737-800 / Airbus A321neo, to be confirmed with Jet2), 40 min of taxi, climb and descent. Values calculated at the standard scenario (LF 86.8%).</b></p>
-<div class="qht-ex"><div class="qhte-t">&#9992; Worked example &middot; MAN &rarr; ALC (Boeing 737-800), Manchester&ndash;Alicante, highest-frequency route on the network</div>
+<div class="qht-ex"><div class="qhte-t">&#9992; Worked example &middot; MAN &rarr; ALC (Boeing 737-800), the Manchester&ndash;Alicante sector, highest-frequency route on the network</div>
 <div class="qht-step"><span class="qhn">1</span><span>Flight time <b>2h34</b> (2.6 FH). After 40 min of taxi, climb and descent, <b>~114 min of cruise</b> remain.</span></div>
 <div class="qht-step"><span class="qhn">2</span><span>In 114 min, at <b>4 min/use</b> and <b>400 mL/use</b>, 3 lavatories allow <b>85.2 uses</b> (114&divide;4&times;3) &rarr; the physical usable capacity is <b>34.1 L</b>.</span></div>
-<div class="qht-step"><span class="qhn">3</span><span>TAT WaterLine boards <b>46.2 L</b> on this flight (consumption estimated by the TAT WaterLine methodology + 10% margin), against a tank of 227 L.</span></div>
-<div class="qht-step"><span class="qhn">4</span><span>Coverage = 34.1 &divide; 46.2 = <b>74%</b> &rarr; <b>12.1 L of headroom</b> per flight &times; <b>1,976 flights/year</b> (both directions) = ~24 thousand L of water, <b>~2,495 L of jet fuel</b> of additional refinement on this route alone.</span></div>
+<div class="qht-step"><span class="qhn">3</span><span>TAT WaterLine boards <b>46.2 L</b> on this flight (consumption estimated by the TAT WaterLine methodology + 10% margin, with a 15 L minimum per flight), against a tank of 227 L.</span></div>
+<div class="qht-step"><span class="qhn">4</span><span>Coverage = 34.1 &divide; 46.2 = <b>74%</b> &rarr; <b>12.1 L of headroom</b> per flight &times; <b>1,976 flights/year</b> (both directions) = ~24 thousand L of water, <b>~2,495 L of jet fuel</b>, <b><span class="qeur" data-l="2495">&pound;</span>/year</b> of additional refinement on this route alone.</span></div>
 <p class="qnote">Water per use: Li, P.; Zhang, T.-T.; Zhang, Y. (2022). &ldquo;Measuring the flushing-generated flow and aerosols in lavatory of commercial aircraft.&rdquo; <i>Building and Environment</i>, vol. 214, art. 108948: roughly 200&ndash;300 mL of water rinse the bowl at each flush. 400 mL per use adds hand washing and is conservative.</p>
-</div></div></div><div class="qch-plain">Classification of the Jet2 network &middot; 122,720 flights/year</div>
-<div class="qzone3">
-<div class="qzc blue"><div class="qzt">&#128176; BLUE &middot; ADDITIONAL MARGIN</div><div class="qzv">81,224 flights</div><div class="qzp">66.2% of the network &middot; 171 routes</div><div class="qzd"><b>197,060 L of jet fuel</b> of additional refinement. Lavatories use &lt;80% of the water TAT WaterLine boards. Phase 1 confirms actual consumption on board.</div></div>
-<div class="qzc amber"><div class="qzt">&#128992; AMBER &middot; TRANSITION</div><div class="qzv">41,496 flights</div><div class="qzp">33.8% of the network &middot; 141 routes</div><div class="qzd"><b>85,374 L of jet fuel</b>. Lavatories cover 80&ndash;99% of the water boarded. Small margin, to be confirmed with actual data in Phase 1.</div></div>
-<div class="qzc green"><div class="qzt">&#9989; GREEN &middot; WATERLINE VALIDATED</div><div class="qzv">0 flights</div><div class="qzp">0.0% of the network</div><div class="qzd">Lavatories use 100%+ of the water boarded in cruise. At LF 86.8% the Jet2 fleet does not reach this zone within its range: the target is conservative on every sector.</div></div>
+</div></div></div><div class="qopp2">
+<div class="qoppc blue"><div class="qot">&#128176; SECOND STAGE &middot; ADDITIONAL OPPORTUNITY &middot; JET2 NETWORK</div><div class="qov"><span class="qeur" data-l="282438">&pound;</span>/year</div><div class="qod">282,438 L of jet fuel per year in a second stage, if the target is taken to the physical usable capacity of the lavatories, on top of the WaterLine savings already calculated.<br>At the jet fuel price selected above.</div></div>
+<div class="qoppc red"><div class="qot">&#128308; SHORT BAND &middot; UP TO 1.5 FH</div><div class="qov"><span class="qeur" data-l="447">&pound;</span>/year</div><div class="qod">447 L of jet fuel on 936 flights where cruise is too short for the boarded volume (flight time minus 40 min). Part of it covers drinking water, galley and crew, outside the lavatory. Phase 1 confirms the real number.</div></div>
 </div>
-<div class="qopp2">
-<div class="qoppc"><div class="qot">&#128176; ADDITIONAL OPPORTUNITY &middot; JET2 NETWORK</div><div class="qov">282,434 L</div><div class="qod">of jet fuel per year (&pound;268,312 at &pound;0.95/L) if the target is taken to the physical usable capacity of the lavatories, on top of the WaterLine savings already calculated.<br>Blue: 197,060 L &middot; Amber: 85,374 L</div></div>
-<div class="qoppc red"><div class="qot">&#128308; SHORT BAND &middot; UP TO 1.5 FH</div><div class="qov">442 L</div><div class="qod">936 flights where cruise is too short for the boarded volume (flight time minus 40 min). Part of it covers drinking water, galley and crew, outside the lavatory. Phase 1 confirms the real number.</div></div>
-</div>
-<div class="qpink"><b>&#128640; The Mediterranean and Canaries core from the main bases</b>: Alicante, M&aacute;laga, Palma, Faro, Tenerife, Gran Canaria, Naples and Ibiza, out of Manchester, Leeds Bradford, Birmingham, Stansted and East Midlands, concentrate the densest blue of the network, exactly as the CGH&ndash;SDU shuttle did in the Brazilian case.</div><div class="qexec"><p><b>Executive summary.</b> With an average LF of <b>86.8%</b> (Jet2 plc, year to 31 March 2026), at 4 min/use and 400 mL/use, <b>66.2% of flights</b> are in the blue zone: TAT WaterLine boards more water than the lavatories can use in the cruise available. Taking the target to the physical usable capacity is worth <b>282,434 L of jet fuel</b> per year of additional opportunity, on top of the WaterLine savings already calculated.</p>
-<p>Unlike a domestic shuttle network, Jet2 has almost nothing in the <b>short band (up to 1.5 FH)</b>, with only <b>936 flights</b>. The densest blue sits in the 2 to 3 FH leisure core to Spain, the Balearics and Portugal, where coverage runs at 72&ndash;74%.</p>
+<div class="qpink"><b>&#128641; The Mediterranean and Canaries core from the main bases</b>: Alicante, M&aacute;laga, Palma, Faro, Tenerife, Gran Canaria, Naples and Ibiza, out of Manchester, Leeds Bradford, Birmingham, Stansted and East Midlands, concentrate the largest headroom on the network, exactly as the CGH&ndash;SDU shuttle did in the Brazilian case.</div><div class="qexec"><p><b>Executive summary.</b> With an average LF of <b>86.8%</b> (Jet2 plc, year to 31 March 2026), at 4 min/use and 400 mL/use, on <b>every sector of the network</b> TAT WaterLine boards more water than the lavatories can use in the cruise available, and on <b>66.2% of flights</b> they use less than 80% of it. Taking the target to the physical usable capacity in a second stage is worth <b><span class="qeur" data-l="282438">&pound;</span>/year</b> (282,438 L of jet fuel) of additional opportunity, on top of the WaterLine savings already calculated.</p>
+<p>Unlike a domestic shuttle network, Jet2 has almost nothing in the <b>short band (up to 1.5 FH)</b>, with only <b>936 flights</b>. The largest headroom sits in the 2 to 3 FH leisure core to Spain, the Balearics and Portugal, where coverage runs at 72&ndash;74%.</p>
 <p><b>The WaterLine Validator does not invalidate the TAT WaterLine model.</b> It shows the target is conservative and maps where further refinement exists in Phase 1. Parameters to confirm with Jet2 engineering: lavatories per aircraft, minutes per use and mL per use.</p></div>
 <div class="qnote" style="margin-top:10px">Static analysis calculated on the declared assumptions and the estimated Jet2 network. Dashboard, Routes and Assumptions recalculate live.</div>
 </div>
@@ -1087,7 +1081,7 @@ i.tl-cap,.tl-b.tl-cap{background:var(--gol2)}
   <thead><tr><th>#</th><th>Route</th><th>Destination</th><th>Aircraft</th><th class="num">Freq/wk</th><th class="num">Dist (km)</th><th class="num">FH</th><th class="num">Tank (L)</th><th class="num">Consumption (L)</th><th class="num">WL (L)</th><th class="num">Not boarded (L/flight)</th><th class="num">Flights/year</th><th class="num">Jet fuel L/year</th><th class="num">£/year WL</th></tr></thead>
   <tbody id="tb"></tbody>
 </table></div>
-<div style="font-size:11px;color:var(--mu);margin-top:8px">Consumption = estimated by the TAT WaterLine methodology. WL (L) = dynamic WaterLine uplift (consumption + 10%). FH = flight hours estimated from great-circle distance. Flights/year = weekly frequency × 2 directions × 52. <span style="color:var(--go)">*</span> = estimated frequency. Every frequency on this page is estimated.</div>
+<div style="font-size:11px;color:var(--mu);margin-top:8px">Consumption = estimated by the TAT WaterLine methodology. WL (L) = dynamic WaterLine uplift (consumption + 10%, minimum 15 L per flight). FH = flight hours estimated from great-circle distance. Flights/year = weekly frequency × 2 directions × 52. <span style="color:var(--go)">*</span> = estimated frequency. Every frequency on this page is estimated.</div>
 </div>
 
 <!-- ============ CARBONO ============ -->
@@ -1144,7 +1138,7 @@ i.tl-cap,.tl-b.tl-cap{background:var(--gol2)}
   <div class="irow"><span class="irl2">Consumption per flight</span><span class="irv2">estimated by the multivariable TAT WaterLine model; input variables and weights protected by the patent application (INPI and PCT)</span></div>
   <div class="irow"><span class="irl2">Load factor</span><span class="irv2">86.8% (Jet2 plc, year to 31 March 2026)</span></div>
   <div class="irow"><span class="irl2">Flight hours (FH)</span><span class="irv2">0.40 h + great-circle distance / 780 km/h</span></div>
-  <div class="irow"><span class="irl2">WaterLine margin</span><span class="irv2">estimated consumption + 10%</span></div>
+  <div class="irow"><span class="irl2">WaterLine margin</span><span class="irv2">estimated consumption + 10%, minimum 15 L per flight</span></div>
   <div class="irow"><span class="irl2">CO₂ factor</span><span class="irv2">2.5 kg CO₂ / L jet fuel</span></div>
   <div class="irow"><span class="irl2">Jet fuel price</span><span class="irv2">£0.95/L (2026 market peak, £151/bbl) · IATA 2026 £113/bbl £0.71/L · 2025 average £67/bbl £0.42/L</span></div>
   <div class="irow"><span class="irl2">TAT remuneration</span><span class="irv2">success fee on the savings actually measured · the figures on this page are gross</span></div>
@@ -1187,7 +1181,7 @@ const R=[[1,"MAN","TFS","A321neo",15,3048,200,4.31,1560,1,87,"OUTER"],[2,"MAN","
 const NM={"ALC": "Alicante", "AGP": "Malaga", "PMI": "Palma de Mallorca", "IBZ": "Ibiza", "MAH": "Menorca", "BCN": "Barcelona", "RMU": "Murcia", "TFS": "Tenerife South", "LPA": "Gran Canaria", "ACE": "Lanzarote", "FUE": "Fuerteventura", "FAO": "Faro", "FNC": "Madeira", "LIS": "Lisbon", "RHO": "Rhodes", "HER": "Heraklion", "CHQ": "Chania", "KGS": "Kos", "CFU": "Corfu", "ZTH": "Zante", "EFL": "Kefalonia", "JSI": "Skiathos", "JTR": "Santorini", "PVK": "Preveza", "SKG": "Thessaloniki", "ATH": "Athens", "DLM": "Dalaman", "AYT": "Antalya", "BJV": "Bodrum", "PFO": "Paphos", "LCA": "Larnaca", "NAP": "Naples", "FCO": "Rome", "VRN": "Verona", "CTA": "Catania", "PMO": "Palermo", "DBV": "Dubrovnik", "SPU": "Split", "MLA": "Malta", "BOJ": "Burgas", "HRG": "Hurghada", "SSH": "Sharm el-Sheikh", "RAK": "Marrakech", "AMS": "Amsterdam", "PRG": "Prague", "BUD": "Budapest", "KRK": "Krakow", "DUB": "Dublin", "SZG": "Salzburg", "GVA": "Geneva"};
 const FN={'A321neo':'Airbus A321neo','737-800':'Boeing 737-800'};
 const FLEET={'A321neo':{n:31,src:'Jet2 plc · 31 in service, 124 contracted through 2035 · to be validated by tail'},'737-800':{n:108,src:'Jet2 plc · 139 aircraft in total · to be validated by tail'}};
-const ORD=['A321neo','737-800'];const CO2K=2.5;
+const ORD=['A321neo','737-800'];const WLMIN=15;const CO2K=2.5;
 const $=id=>document.getElementById(id);
 const nf0=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0});
 const nf1=new Intl.NumberFormat('en-GB',{maximumFractionDigits:1,minimumFractionDigits:1});
@@ -1198,7 +1192,7 @@ const COW=ac=>{const e=$('cow_'+ac);const v=e?parseFloat(e.value):NaN;return isN
 function setScen(){const v=$('scen').value;if(v){$('qavPrice').value=v}render()}
 function calc(r){
   const [n,o,d,ac,fq,dist,tank,fh,sect,est,cons]=r;
-  const wl=Math.min(cons*1.1,tank),k=COW(ac),nb=Math.max(tank-cons,0);
+  const wl=Math.min(Math.max(cons*1.1,WLMIN),tank),k=COW(ac),nb=Math.max(tank-cons,0);
   return {cons,wl,k,nb,qY:nb*k*fh*sect,h2oY:nb*sect};
 }
 function go(p){
@@ -1254,6 +1248,7 @@ function render(){
   $('cEu').textContent='\u2248'+Math.round(S/123000*100)+'%';
   $('cEs').textContent=nf1.format(Q/1e6)+'M L (\u2248'+Math.round(Q/2.41e6*100)+'%) \u00b7 the deck used a flat 3.2 FH; this page computes FH route by route';
   $('cEst').textContent=nEst+' routes (all of them)';
+  document.querySelectorAll('.qeur').forEach(e=>e.textContent=eur(parseFloat(e.dataset.l)*p));
   buildTri();proj();rT();vre();
 }
 // ===== Trail =====
@@ -1275,7 +1270,7 @@ function buildTri(){
     return '<div class="tri-card"><div class="tri-hd"><b>'+t.reg+'</b> <span class="tag">'+FN[ac]+' \u00b7 tank '+nf0.format(tank)+' L \u00b7 '+legs.length+' legs</span><span class="tri-badge">Tank capacity vs WaterLine</span></div>'
     +'<div class="tri-row tri-hdrow"><span class="tri-lbl"></span><div class="tri-cells">'+legs.map(x=>'<div class="tri-cell tri-ch"><b>'+x.time+'</b><span>'+x.r[1]+'→'+x.r[2]+' · '+nf1.format(x.r[7])+' FH</span><span class="tri-onda">'+x.onda+'</span></div>').join('')+'</div><span class="tri-tail"></span></div>'
     +'<div class="tri-row"><span class="tri-lbl tl-cap">Tank capacity</span><div class="tri-cells">'+legs.map(x=>cell(x.r[6],'tl-cap')).join('')+'</div><span class="tri-tail">reference tank</span></div>'
-    +'<div class="tri-row"><span class="tri-lbl tl-wl">WaterLine</span><div class="tri-cells">'+legs.map(x=>cell(x.c.wl,'tl-wl')).join('')+'</div><span class="tri-tail">estimated consumption + 10%</span></div>'
+    +'<div class="tri-row"><span class="tri-lbl tl-wl">WaterLine</span><div class="tri-cells">'+legs.map(x=>cell(x.c.wl,'tl-wl')).join('')+'</div><span class="tri-tail">estimated consumption + 10%, minimum 15 L per flight</span></div>'
     +'<div class="tri-sum"><div><span class="tri-k">'+nf0.format(Math.round(morto))+' L</span><span class="tri-l">water not boarded across the legs</span></div><div class="tri-sep"></div><div><span class="tri-m">'+nf1.format(fh)+' FH</span><span class="tri-l">flight hours</span></div><div class="tri-sep"></div><div><span class="tri-qv" style="color:var(--gold)">'+nf1.format(qav)+' L</span><span class="tri-l">fuel avoided · '+eur(qav*p)+'</span></div></div></div>';
   }).join('');
 }
