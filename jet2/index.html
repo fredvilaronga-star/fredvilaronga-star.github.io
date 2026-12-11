@@ -941,6 +941,26 @@ i.tl-cap,.tl-b.tl-cap{background:var(--gol2)}
 .epbadge.aebadge img{width:auto;height:30px;object-fit:contain}
 .ehnote.golnote{background:#EEF5FD!important;border-color:#B9D5F3!important;color:#3E4C63!important}.ehnote.golnote b{color:#2B0F0C!important}
 .estflag{display:inline-block;background:#FFF4E0;color:#8a5a00;border:1px solid #F0D29A;border-radius:6px;font-size:10.5px;font-weight:800;padding:2px 7px;letter-spacing:.03em}
+
+#p-valid .qban{background:linear-gradient(135deg,#2B0F0C,#B81A14);color:#fff;border-radius:12px;padding:13px 18px;font-size:13px;margin-bottom:14px}
+#p-valid .qcard{background:var(--s1);border:1px solid var(--b);border-radius:13px;margin-bottom:14px;overflow:hidden}
+#p-valid .qch{background:var(--s2);padding:11px 16px;font-size:12px;font-weight:800;color:var(--acc);letter-spacing:.02em;border-bottom:1px solid var(--b)}
+#p-valid .qcb{padding:14px 16px}#p-valid .qhtp{font-size:12.5px;line-height:1.6;color:var(--tx);margin:0 0 12px}
+#p-valid .qht-ex{border:1px solid #EFC9C6;background:#FEF5F4;border-radius:11px;padding:12px 14px}
+#p-valid .qhte-t{font-size:12.5px;font-weight:800;color:#8C1510;margin-bottom:9px}
+#p-valid .qht-step{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.55;margin:7px 0;color:var(--tx)}
+#p-valid .qhn{flex:0 0 22px;height:22px;border-radius:50%;background:#C2130C;color:#fff;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center}
+#p-valid .qnote,#p-valid .qnote2{font-size:10.5px;color:var(--mu);line-height:1.55;margin:9px 0 0}
+#p-valid .qch-plain{font-size:12px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 10px}
+#p-valid .qzone3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+#p-valid .qzc{border-radius:12px;padding:14px 16px;border:1px solid}#p-valid .qzc.blue{background:#EAF3FD;border-color:#7DB9F0}#p-valid .qzc.amber{background:#FFF6E6;border-color:#F0C46B}#p-valid .qzc.green{background:#EAF7EF;border-color:#8FD1A8}
+#p-valid .qzt{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--mu)}#p-valid .qzv{font-size:26px;font-weight:900;color:#2B0F0C;margin:4px 0 1px}#p-valid .qzp{font-size:11px;color:var(--mu);font-weight:700}#p-valid .qzd{font-size:11.5px;line-height:1.5;color:var(--tx);margin-top:8px}
+#p-valid .qopp2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+#p-valid .qoppc{border-radius:12px;padding:14px 16px;background:var(--s1);border:1px solid var(--b);border-left:4px solid #C2130C}#p-valid .qoppc.red{border-left-color:#8C1510}
+#p-valid .qot{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--mu)}#p-valid .qov{font-size:28px;font-weight:900;color:#2B0F0C;margin:3px 0}#p-valid .qoppc.red .qov{color:#8C1510}#p-valid .qod{font-size:11.5px;line-height:1.5;color:var(--tx)}
+#p-valid .qpink{border:1px solid #F0C46B;background:#FFF8EA;border-radius:11px;padding:11px 15px;font-size:12px;line-height:1.55;color:var(--tx);margin-bottom:14px}#p-valid .qpink b{color:#8a5a00}
+#p-valid .qexec{background:#2B0F0C;color:#F7E4E2;border-radius:13px;padding:16px 20px;font-size:12.5px;line-height:1.65}#p-valid .qexec b{color:#fff}#p-valid .qexec p{margin:0 0 8px}
+@media(max-width:800px){#p-valid .qzone3,#p-valid .qopp2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1027,29 +1047,30 @@ i.tl-cap,.tl-b.tl-cap{background:var(--gol2)}
 
 <!-- ============ VALIDADOR ============ -->
 <div id="p-valid" class="panel">
-<div class="ibx"><strong>WaterLine Validator</strong> — select a route from the Jet2 network to see the tank composition, the dynamic uplift of <strong>TAT WaterLine</strong> and the annual saving measured as water not boarded. Bars to tank scale.</div>
-<div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px">
-  <span class="qavin">Route <select id="vRoute" onchange="vre()" style="min-width:290px;padding:7px 10px;border:1px solid var(--b);border-radius:7px;background:#fff;font-size:12.5px"></select></span>
-  <div id="vAc" style="font-size:13px;font-weight:800;color:var(--acc)">&mdash;</div>
+<div class="qban">&#9992; <b>WaterLine Validator &middot; all-narrowbody fleet</b> &middot; Boeing 737-800 and Airbus A321neo &middot; physical check of the water boarded against the physical usable capacity of the lavatories in cruise</div>
+<div class="qcard"><div class="qch">&#128161; How to read this analysis &middot; values that can still be optimised</div><div class="qcb">
+<p class="qhtp">Each flight answers one question: <b>can the lavatories physically use all the water TAT WaterLine boards?</b> Coverage % = water the lavatories can use in cruise &divide; water TAT WaterLine boards. <b>Assumptions: 400 mL per use, 4 min per use, 3 lavatories on the Boeing 737-800 and 4 on the Airbus A321neo (to be confirmed with Jet2), 40 min of taxi, climb and descent. Values calculated at the standard scenario (LF 86.8%).</b></p>
+<div class="qht-ex"><div class="qhte-t">&#9992; Worked example &middot; MAN &rarr; ALC (Boeing 737-800), Manchester to Alicante, highest-frequency route on the modelled network</div>
+<div class="qht-step"><span class="qhn">1</span><span>Flight time <b>2h34</b> (2.56 FH). After 40 min of taxi, climb and descent, <b>~114 min of cruise</b> remain.</span></div>
+<div class="qht-step"><span class="qhn">2</span><span>In 114 min, at <b>4 min/use</b> and <b>400 mL/use</b>, 3 lavatories allow <b>85 uses</b> (114&divide;4&times;3) &rarr; the physical usable capacity is <b>34.1 L</b>.</span></div>
+<div class="qht-step"><span class="qhn">3</span><span>TAT WaterLine boards <b>46.2 L</b> on this flight (consumption estimated by the TAT WaterLine methodology + 10% margin), against a tank of 227 L.</span></div>
+<div class="qht-step"><span class="qhn">4</span><span>Coverage = 34.1 &divide; 46.2 = <b>74%</b> &rarr; <b>12.1 L of headroom</b> per flight &times; <b>1,976 flights/year</b> (both directions) = ~24 thousand L of water, <b>~2,495 L of jet fuel</b> of additional refinement on this route alone.</span></div>
+<p class="qnote">Water per use: Li, P.; Zhang, T.-T.; Zhang, Y. (2022). &ldquo;Measuring the flushing-generated flow and aerosols in lavatory of commercial aircraft.&rdquo; <i>Building and Environment</i>, vol. 214, art. 108948: roughly 200&ndash;300 mL of water rinse the bowl at each flush. 400 mL per use adds hand washing and is conservative.</p>
+</div></div></div><div class="qch-plain">Classification of the Jet2 network &middot; 122,720 flights/year</div>
+<div class="qzone3">
+<div class="qzc blue"><div class="qzt">&#128176; BLUE &middot; ADDITIONAL MARGIN</div><div class="qzv">53,768 flights</div><div class="qzp">43.8% of the network &middot; 138 routes</div><div class="qzd"><b>68,659 L of jet fuel</b> of additional refinement. Lavatories use &lt;80% of the water TAT WaterLine boards. Entirely on the 737-800. Phase 1 confirms actual consumption on board.</div></div>
+<div class="qzc amber"><div class="qzt">&#128992; AMBER &middot; TRANSITION</div><div class="qzv">68,952 flights</div><div class="qzp">56.2% of the network &middot; 174 routes</div><div class="qzd"><b>122,948 L of jet fuel</b>. Lavatories cover 80&ndash;99% of the water boarded. Small margin per flight, large in volume, to be confirmed with actual data in Phase 1.</div></div>
+<div class="qzc green"><div class="qzt">&#9989; GREEN &middot; WATERLINE VALIDATED</div><div class="qzv">0 flights</div><div class="qzp">0.0% of the network</div><div class="qzd">Lavatories use 100%+ of the water boarded in cruise. At LF 86.8% no Jet2 sector reaches this zone, on either fleet: the target is conservative on every route.</div></div>
 </div>
-<div class="vgrid">
-  <div class="vc"><div class="kl">Tank</div><div class="kv m" id="vTank">&mdash;</div><div class="ks">reference capacity (L)</div></div>
-  <div class="vc"><div class="kl">Estimated consumption</div><div class="kv o" id="vCons">&mdash;</div><div class="ks">TAT WaterLine methodology</div></div>
-  <div class="vc"><div class="kl">WaterLine recommends</div><div class="kv y" id="vWl">&mdash;</div><div class="ks">consumption + 10% operational margin</div></div>
-  <div class="vc"><div class="kl">Water not boarded</div><div class="kv b" id="vDw">&mdash;</div><div class="ks">excess weight removed per flight</div></div>
+<div class="qopp2">
+<div class="qoppc"><div class="qot">&#128176; ADDITIONAL OPPORTUNITY &middot; WHOLE NETWORK</div><div class="qov">191,607 L</div><div class="qod">of jet fuel per year (&pound;182,027 at &pound;0.95/L, 479 t of CO&#8322;) if the target is taken to the physical usable capacity of the lavatories, on top of the WaterLine savings already calculated.<br>Blue: 68,659 L &middot; Amber: 122,948 L</div></div>
+<div class="qoppc red"><div class="qot">&#128308; WHERE THE MARGIN SITS &middot; 737-800 FLEET</div><div class="qov">154,033 L</div><div class="qod">80% of the whole opportunity, across 95,264 flights. Three lavatories against four on the A321neo, and a shorter cruise, so the 737-800 holds the entire blue zone. The A321neo is amber on all 33 of its routes.</div></div>
 </div>
-<div class="prembx">
-  <div class="prem-t2">Tank composition on this route</div>
-  <div class="vleg"><span><i style="background:#E4241C"></i>Estimated consumption</span><span><i style="background:#c9932f"></i>WaterLine margin 10%</span><span><i style="background:#CFDBEA"></i>Water not boarded</span></div>
-  <div class="vbar" id="vBar"></div>
-</div>
-<div class="vgrid">
-  <div class="vc"><div class="kl">Flights / year</div><div class="kv b" id="vS">&mdash;</div><div class="ks">return sectors</div></div>
-  <div class="vc"><div class="kl">£/year — WaterLine</div><div class="kv y" id="vEwl">&mdash;</div><div class="ks">water not boarded, measured litre by litre</div></div>
-  <div class="vc"><div class="kl">Jet fuel/year — WaterLine</div><div class="kv o" id="vDq">&mdash;</div><div class="ks" id="vDqS">&mdash;</div></div>
-  <div class="vc"><div class="kl">CO₂ / year</div><div class="kv g" id="vCo">&mdash;</div><div class="ks">tonnes</div></div>
-</div>
-<div class="ibx" id="vNote"></div>
+<div class="qpink"><b>&#9992; The Mediterranean core on the 737-800</b>: Alicante, Palma, Faro and M&aacute;laga out of Manchester, Leeds Bradford, Birmingham and Stansted, between 2.3 and 2.9 FH, concentrate the densest blue of the network. Coverage sits around 72&ndash;74% on these sectors, with roughly 12 L of headroom per flight on a 227 L tank.</div>
+<div class="qexec"><p><b>Executive summary.</b> With an average LF of <b>86.8%</b> (Jet2 plc, year to 31 March 2026), at 4 min/use and 400 mL/use, <b>43.8% of flights</b> are in the blue zone and the remaining <b>56.2%</b> are amber: on every sector of the network TAT WaterLine boards more water than the lavatories can physically use in the cruise available. Taking the target to the physical usable capacity is worth <b>191,607 L of jet fuel</b> per year of additional opportunity, on top of the WaterLine savings already calculated.</p>
+<p>The margin is concentrated in the <b>737-800 fleet</b>, which carries <b>154,033 L</b> of the total across 95,264 flights. The A321neo, with four lavatories and longer sectors, absorbs almost all of what is boarded and never enters the blue zone.</p>
+<p><b>The WaterLine Validator does not invalidate the TAT WaterLine model.</b> It shows the target is conservative and maps where further refinement exists in Phase 1. Parameters to confirm with Jet2 engineering: lavatories per aircraft, minutes per use and mL per use.</p></div>
+<div class="qnote" style="margin-top:10px">Static analysis calculated on the declared assumptions and the estimated Jet2 network. Dashboard, Routes and Assumptions recalculate live.</div>
 </div>
 
 <!-- ============ ROTAS ============ -->
@@ -1276,20 +1297,8 @@ function rT(){
   $('tb').innerHTML=rows.map(({r,c})=>'<tr><td style="color:var(--mu2)">'+r[0]+'</td><td><b>'+r[1]+'–'+r[2]+'</b>'+(r[9]?'<span title="Estimated frequency" style="color:var(--go);cursor:help"> *</span>':'')+'</td><td>'+NM[r[2]]+'</td><td><span class="ft" style="background:'+(r[3]===ORD[0]?'#DCE9F8;color:#2B0F0C':'#EDF3FA;color:#C2130C')+'">'+r[3]+'</span></td><td class="num">'+r[4]+'</td><td class="num">'+nf0.format(r[5])+'</td><td class="num">'+nf1.format(r[7])+'</td><td class="num">'+nf0.format(r[6])+'</td><td class="num">'+nf0.format(c.cons)+'</td><td class="num" style="color:#a3721a;font-weight:700">'+nf0.format(c.wl)+'</td><td class="num">'+nf0.format(c.nb)+'</td><td class="num">'+nf0.format(r[8])+'</td><td class="num">'+nf0.format(Math.round(c.qY))+'</td><td class="num" style="color:#a3721a;font-weight:800">'+eur(c.qY*p)+'</td></tr>').join('');
   const t=rows.reduce((a,x)=>a+x.c.qY,0);$('tinfo').textContent=rows.length+' routes · WaterLine '+eur(t*p)+'/year';
 }
-// ===== Validador =====
-function vfill(){const s=$('vRoute');const L=[...R].sort((a,b)=>(a[3]+a[2]).localeCompare(b[3]+b[2]));s.innerHTML=L.map(r=>'<option value="'+r[0]+'">'+r[1]+' → '+r[2]+' · '+NM[r[2]]+' · '+r[3]+(r[9]?' *':'')+'</option>').join('');const d=byR('MAD','GRU','787');if(d)s.value=d[0]}
-function vre(){
-  const p=P(),r=R.find(x=>x[0]===parseInt($('vRoute').value));if(!r)return;
-  const [n,o,d,ac,fq,dist,tank,fh,sect]=r;const c=calc(r);
-  $('vAc').textContent='Boeing '+ac+' · '+nf1.format(fh)+' FH · '+nf0.format(dist)+' km · '+fq+'x/week'+(r[9]?' · estimated frequency*':'');
-  $('vTank').textContent=nf0.format(tank)+' L';$('vCons').textContent=nf0.format(c.cons)+' L';
-  $('vWl').textContent=nf0.format(c.wl)+' L';$('vDw').textContent=nf0.format(tank-c.wl)+' L';
-  const seg=(w,cor,tc)=>'<div class="vseg" style="width:'+(w/tank*100)+'%;background:'+cor+';color:'+(tc||'#fff')+'">'+(w/tank>0.1?nf0.format(w)+' L':'')+'</div>';
-  $('vBar').innerHTML=seg(Math.min(c.cons,tank),'#E4241C')+seg(Math.max(c.wl-c.cons,0),'#c9932f')+seg(Math.max(tank-c.wl,0),'#F2DCDA','#2B0F0C');
-  $('vS').textContent=nf0.format(sect);$('vEwl').textContent=eur(c.qY*p);$('vDq').textContent=nf0.format(Math.round(c.qY))+' L';$('vDqS').textContent='COW '+c.k.toFixed(4);
-  $('vCo').textContent=(c.qY*CO2K/1000).toLocaleString('en-GB',{maximumFractionDigits:1})+' t';
-  $('vNote').innerHTML='On <strong>'+o+' → '+d+'</strong> ('+NM[d]+', '+FN[ac]+'), <strong>TAT WaterLine</strong> boards <strong>'+nf0.format(c.wl)+' L</strong> per flight instead of '+nf0.format(tank)+' L, and delivers <strong>'+eur(c.qY*p)+'/year</strong>, measured litre by litre as water not boarded.';
-}
+function vfill(){}
+function vre(){}
 function exportCSV(){
   const p=P();const h=['#','Origin','Destination','City','Aircraft','Freq_week','Dist_km','FH','Tank_L','Consumption_L','WL_L','Not_boarded_L','Flights_year','COW','Fuel_L_year','GBP_year_WL','Frequency'];
   const lines=[h.join(';')].concat(R.map(r=>{const c=calc(r);return [r[0],r[1],r[2],NM[r[2]],r[3],r[4],r[5],r[7],r[6],Math.round(c.cons),Math.round(c.wl),Math.round(c.nb),r[8],c.k,Math.round(c.qY),Math.round(c.qY*p),r[9]?'estimada':'anunciada'].join(';')}));
